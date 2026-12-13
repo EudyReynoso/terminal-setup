@@ -1,0 +1,12 @@
+# Normaliza finales de línea para que los diffs no se ensucien.
+* text=auto
+
+*.omp.json text eol=lf
+*.json       text eol=lf
+*.md         text eol=lf
+*.yaml       text eol=lf
+*.yml        text eol=lf
+*.ps1        text eol=crlf
+*.psm1       text eol=crlf
+*.example    text eol=lf
+LICENSE      text eol=lf

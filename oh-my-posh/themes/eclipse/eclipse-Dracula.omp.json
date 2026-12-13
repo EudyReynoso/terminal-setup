@@ -1,0 +1,148 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "transient_prompt": {
+    "template": "󰍲  ➜  "
+  },
+  "palette": {
+    "background": "#0a0e19",
+    "dark": "#080a12",
+    "darker": "#05070f",
+    "lighter": "#282a36",
+    "selection": "#44475a",
+    "muted": "#6272a4",
+    "foreground": "#f8f8f2",
+    "white": "#ffffff",
+    "light_foreground": "#e2e4f0",
+    "red": "#ff5555",
+    "red_bright": "#ff6e6e",
+    "orange": "#ffb86c",
+    "yellow": "#f1fa8c",
+    "yellow_bright": "#ffc86c",
+    "green": "#50fa7b",
+    "green_bright": "#69ff94",
+    "cyan": "#8be9fd",
+    "cyan_bright": "#b2f8f8",
+    "blue": "#bd93f9",
+    "blue_bright": "#9aedfe",
+    "magenta": "#ff79c6",
+    "magenta_bright": "#ff92df",
+    "brown": "#8b4f6f",
+    "closer": "#05070f"
+  },
+  "console_title_template": "{{if .Root}}[root] {{end}}{{.Shell}} in <{{.Folder}}>",
+  "blocks": [
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "segments": [
+        {
+          "type": "text",
+          "style": "powerline",
+          "foreground": "p:background",
+          "background": "p:blue",
+          "template": "{{ if .Root }}  ADMIN {{ else }}  {{ end }}",
+          "background_templates": [
+            "{{ if .Root }}p:magenta{{ end }}"
+          ],
+          "powerline_symbol": ""
+        },
+        {
+          "type": "session",
+          "style": "powerline",
+          "foreground": "p:background",
+          "background": "p:magenta",
+          "template": "  {{ if .SSHSession }} {{ end }}{{ .UserName }} ",
+          "powerline_symbol": ""
+        },
+        {
+          "type": "path",
+          "style": "powerline",
+          "foreground": "p:background",
+          "background": "p:cyan",
+          "template": " {{ if eq .Folder \"itawe\" }}{{ else }} {{ end }} {{ .Path }} ",
+          "properties": {
+            "style": "agnoster_short"
+          },
+          "powerline_symbol": ""
+        },
+        {
+          "type": "git",
+          "style": "powerline",
+          "powerline_symbol": "",
+          "foreground": "#0b1021",
+          "background": "#a6cc70",
+          "background_templates": [
+            "{{ if or (.Working.Changed) (.Staging.Changed) }}#ffa455{{ else }}#a6cc70{{ end }}"
+          ],
+          "template": "  {{.HEAD }}{{ if gt .Ahead 0 }}  {{ .Ahead }}{{ end }}{{ if gt .Behind 0 }}  {{ .Behind }}{{ end }}{{ if .Staging.Changed }}  {{ .Staging.Added }}{{ end }}{{ if gt .Working.Modified 0 }}  {{ .Working.Modified }}{{ end }}{{ if gt .Working.Untracked 0 }}  {{ .Working.Untracked }}{{ end }}{{ if gt .Working.Deleted 0 }}  {{ .Working.Deleted }}{{ end }}{{ if gt .StashCount 0 }}  {{ .StashCount }}{{ end }} ",
+          "properties": {
+            "branch_icon": "",
+            "fetch_status": true,
+            "fetch_stash_count": true,
+            "branch_max_length": 30
+          }
+        },
+        {
+          "background": "p:foreground",
+          "background_templates": [
+            "{{ if gt .Code 0 }}p:red{{ end }}"
+          ],
+          "foreground": "p:white",
+          "options": {
+            "always_enabled": true
+          },
+          "style": "powerline",
+          "template": " {{ if gt .Code 0 }} {{ .Code }}{{ else }} {{ end }} ",
+          "type": "status",
+          "powerline_symbol": ""
+        }
+      ],
+      "newline": true
+    },
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "segments": [
+        {
+          "type": "time",
+          "style": "plain",
+          "foreground": "p:cyan",
+          "template": "{{ .CurrentDate | date \"03:04 PM\" }}"
+        },
+        {
+          "type": "shell",
+          "style": "plain",
+          "foreground": "p:blue",
+          "template": " 󰹧  󰞑 {{ .Name }}",
+          "properties": {
+            "cache_duration": "none"
+          }
+        }
+      ],
+      "newline": true
+    },
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "segments": [
+        {
+          "type": "status",
+          "style": "plain",
+          "foreground": "p:cyan",
+          "foreground_templates": [
+            "{{ if gt .Code 0 }}p:red_bright{{ else if .Root }}p:blue_bright{{ end }}"
+          ],
+          "background": "transparent",
+          "template": "{{ if .Root }}# {{ else }}    {{ end }}",
+          "properties": {
+            "always_enabled": true,
+            "cache_duration": "none"
+          }
+        }
+      ],
+      "newline": true
+    }
+  ],
+  "version": 3,
+  "final_space": true
+}

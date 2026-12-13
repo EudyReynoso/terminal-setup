@@ -1,6 +1,6 @@
 # Mi entorno de terminal en Windows
 
-Configuración personal de PowerShell 7, Tabby y Windows Terminal. Incluye el perfil, el tema Eclipse de Oh My Posh, ajustes de fuentes y una galería de capturas.
+Configuración personal de PowerShell 7, Tabby y Windows Terminal. Incluye el perfil, una colección de temas de Oh My Posh, ajustes de fuentes y una galería de capturas.
 
 ## Capturas
 
@@ -33,7 +33,7 @@ Configuración personal de PowerShell 7, Tabby y Windows Terminal. Incluye el pe
 
 | Herramienta | Función |
 | --- | --- |
-| [Oh My Posh](oh-my-posh/README.md) | Dibuja el prompt con el tema Eclipse: usuario, carpeta, estado de Git, hora y resultado del último comando. |
+| [Oh My Posh](oh-my-posh/README.md) | Dibuja el prompt con uno de mis 18 temas: usuario, carpeta, estado de Git, hora y resultado del último comando. |
 | `zoxide` | Navega a carpetas visitadas con el comando `z`. |
 | `eza` | Reemplaza los listados básicos con iconos, detalles, estado Git y vista de árbol. |
 | `bat` | Muestra archivos con resaltado de sintaxis; el alias `cat` lo ejecuta sin paginador. |
@@ -53,6 +53,16 @@ Configuración personal de PowerShell 7, Tabby y Windows Terminal. Incluye el pe
 | `ripgrep` (`rg`) | Buscar texto rápidamente dentro de archivos y carpetas. |
 
 Las capturas muestran como referencia Oh My Posh `31.9.1`, Git `2.55.0.windows.5` y Python `3.14.7` en la fecha en que se tomaron. Las versiones pueden cambiar.
+
+## Temas de Oh My Posh
+
+Los temas viven en [`oh-my-posh/themes/`](oh-my-posh/themes/), agrupados por familia (`eclipse/`, `catppuccin/`, `moden/`, `experimental/` y `archive/`). El catálogo completo está en [`oh-my-posh/README.md`](oh-my-posh/README.md).
+
+```powershell
+Set-PoshTheme eclipse-new   # cambia el tema de la sesión actual
+Show-PoshThemes             # galería con vista previa de cada tema
+Get-PoshTheme               # lista los temas disponibles
+```
 
 ## Funciones y atajos de PowerShell
 
@@ -107,5 +117,5 @@ Las fuentes no se incluyen como binarios. Consulta [`fonts/README.md`](fonts/REA
 
 1. Instala PowerShell 7, Tabby, Windows Terminal, Oh My Posh, Terminal-Icons, PSReadLine, zoxide, eza, bat, Git y Yazi.
 2. Instala las fuentes indicadas en [`fonts/README.md`](fonts/README.md).
-3. Desde la raíz del repositorio, ejecuta `./scripts/install.ps1`. El script respalda los archivos existentes y copia el perfil y el tema Eclipse.
+3. Desde la raíz del repositorio, ejecuta `./scripts/install.ps1` para instalar la herramienta de cambio de tema; añade `-Full` para instalar también el perfil (con backup del anterior). Los temas se cargan directamente desde `oh-my-posh/themes/`, no se copian.
 4. Restaura Tabby y Windows Terminal siguiendo [`tabbyconfig/README.md`](tabbyconfig/README.md) y [`windows-terminal/README.md`](windows-terminal/README.md).

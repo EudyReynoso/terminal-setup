@@ -1,0 +1,73 @@
+{
+    "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+    "version": 3,
+    "final_space": true,
+    "blocks": [
+        {
+            "type": "prompt",
+            "alignment": "left",
+            "segments": [
+                {
+                    "type": "os",
+                    "style": "plain",
+                    "foreground": "#4aa8e8",
+                    "template": "{{ .Icon }} ",
+                    "properties": {
+                        "arch": "\uf303"
+                    }
+                },
+                {
+                    "type": "session",
+                    "style": "plain",
+                    "foreground": "#8fb0f0",
+                    "template": "{{ .UserName }} "
+                },
+                {
+                    "type": "path",
+                    "style": "plain",
+                    "foreground": "#ef5f7a",
+                    "template": "<#61afef>\uf07c</> {{ .Path }} ",
+                    "properties": {
+                        "style": "full",
+                        "home_icon": "~",
+                        "folder_separator_icon": "/"
+                    }
+                },
+                {
+                    "type": "git",
+                    "style": "plain",
+                    "foreground": "#a6da95",
+                    "foreground_templates": [
+                        "{{ if or (.Working.Changed) (.Staging.Changed) }}#e5c07b{{ end }}",
+                        "{{ if and (gt .Ahead 0) (gt .Behind 0) }}#ef5f7a{{ end }}",
+                        "{{ if gt .Ahead 0 }}#c678dd{{ end }}",
+                        "{{ if gt .Behind 0 }}#c678dd{{ end }}"
+                    ],
+                    "template": "{{ .UpstreamIcon }}\uf418 {{ .HEAD }}{{ if gt .Ahead 0 }} \uf431{{ .Ahead }}{{ end }}{{ if gt .Behind 0 }} \uf433{{ .Behind }}{{ end }}{{ if .Staging.Changed }} \uf42e{{ .Staging.Added }}{{ end }}{{ if gt .Working.Modified 0 }} \uf459{{ .Working.Modified }}{{ end }}{{ if gt .Working.Untracked 0 }} \uf457{{ .Working.Untracked }}{{ end }}{{ if gt .Working.Deleted 0 }} \uf458{{ .Working.Deleted }}{{ end }}{{ if gt .StashCount 0 }} \uf487{{ .StashCount }}{{ end }} ",
+                    "properties": {
+                        "branch_icon": "",
+                        "fetch_status": true,
+                        "fetch_upstream_icon": true,
+                        "fetch_stash_count": true,
+                        "branch_max_length": 30,
+                        "untracked_modes": {
+                            "/": "no"
+                        }
+                    }
+                },
+                {
+                    "type": "status",
+                    "style": "plain",
+                    "foreground": "#b9d36c",
+                    "foreground_templates": [
+                        "{{ if gt .Code 0 }}#ef5f7a{{ end }}"
+                    ],
+                    "template": ">>",
+                    "properties": {
+                        "always_enabled": true
+                    }
+                }
+            ]
+        }
+    ]
+}

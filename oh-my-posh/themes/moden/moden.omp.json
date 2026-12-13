@@ -1,0 +1,185 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "version": 3,
+  "final_space": true,
+  "terminal_background": "p:void-black",
+  "palette": {
+    "void-black": "#100E18",
+    "deep-plum": "#241831",
+    "dark-magenta": "#48213F",
+    "electric-lime": "#B7FF4A",
+    "hot-fuchsia": "#FF4FA3",
+    "cyber-cyan": "#48E5FF",
+    "neon-violet": "#B58AFF",
+    "digital-yellow": "#FFE66D",
+    "tangerine": "#FF9966",
+    "mint-green": "#73F5C1",
+    "cloud-white": "#F1EAFB",
+    "dusty-lilac": "#9385A8"
+  },
+  "blocks": [
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "segments": [
+        {
+          "type": "text",
+          "style": "plain",
+          "foreground": "p:neon-violet",
+          "template": "✦ CARAMANDUNGA "
+        },
+        {
+          "type": "text",
+          "style": "plain",
+          "foreground": "p:hot-fuchsia",
+          "template": "ฅ^•ﻌ•^ฅ "
+        }
+      ]
+    },
+    {
+      "type": "prompt",
+      "alignment": "right",
+      "overflow": "hide",
+      "segments": [
+        {
+          "type": "session",
+          "style": "plain",
+          "foreground": "p:dusty-lilac",
+          "template": "{{ .UserName }} "
+        },
+        {
+          "type": "os",
+          "style": "plain",
+          "foreground": "p:cloud-white",
+          "background": "p:dark-magenta",
+          "options": {
+            "windows": "WIN",
+            "macos": "MAC",
+            "linux": "LINUX"
+          },
+          "template": " {{ .Icon }} "
+        },
+        {
+          "type": "shell",
+          "style": "plain",
+          "foreground": "p:dusty-lilac",
+          "template": "{{ .Name }} "
+        },
+        {
+          "type": "node",
+          "style": "plain",
+          "foreground": "p:electric-lime",
+          "template": "node {{ .Full }} "
+        },
+        {
+          "type": "java",
+          "style": "plain",
+          "foreground": "p:hot-fuchsia",
+          "template": "java {{ .Full }} "
+        },
+        {
+          "type": "python",
+          "style": "plain",
+          "foreground": "p:digital-yellow",
+          "template": "py {{ .Full }} "
+        },
+        {
+          "type": "go",
+          "style": "plain",
+          "foreground": "p:cyber-cyan",
+          "template": "go {{ .Full }} "
+        },
+        {
+          "type": "docker",
+          "style": "plain",
+          "foreground": "p:cyber-cyan",
+          "template": "docker {{ .Context }} "
+        },
+        {
+          "type": "kubectl",
+          "style": "plain",
+          "foreground": "p:neon-violet",
+          "template": "k8s {{ .Context }}{{ if .Namespace }}:{{ .Namespace }}{{ end }} "
+        },
+        {
+          "type": "executiontime",
+          "style": "plain",
+          "foreground": "p:tangerine",
+          "options": {
+            "threshold": 1000,
+            "style": "austin"
+          },
+          "template": "ฅ(•̀ω•́)ฅ {{ .FormattedMs }} "
+        },
+        {
+          "type": "time",
+          "style": "plain",
+          "foreground": "p:dusty-lilac",
+          "options": {
+            "time_format": "15:04"
+          },
+          "template": "{{ .CurrentDate | date .Format }}"
+        }
+      ]
+    },
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "type": "text",
+          "style": "plain",
+          "foreground": "p:neon-violet",
+          "template": "╰─ "
+        },
+        {
+          "type": "path",
+          "style": "powerline",
+          "powerline_symbol": "",
+          "foreground": "p:void-black",
+          "background": "p:cyber-cyan",
+          "options": {
+            "style": "agnoster_short",
+            "max_depth": 1,
+            "home_icon": "~",
+            "folder_separator_icon": " / "
+          },
+          "template": " {{ .Path }} "
+        },
+        {
+          "type": "git",
+          "style": "powerline",
+          "powerline_symbol": "",
+          "foreground": "p:cloud-white",
+          "foreground_templates": [
+            "{{ if or .Working.Changed .Staging.Changed }}#100E18{{ end }}"
+          ],
+          "background": "p:dark-magenta",
+          "background_templates": [
+            "{{ if or .Working.Changed .Staging.Changed }}#FFE66D{{ end }}"
+          ],
+          "options": {
+            "branch_icon": ""
+          },
+          "template": " (ΦωΦ)? {{ .HEAD }}{{ if or .Staging.Changed .Working.Changed }} *{{ end }} "
+        },
+        {
+          "type": "status",
+          "style": "plain",
+          "foreground": "p:void-black",
+          "foreground_templates": ["{{ if not .Executed }}#9385A8{{ end }}"],
+          "background": "p:deep-plum",
+          "background_templates": [
+            "{{ if and .Executed (eq .Code 0) }}#73F5C1{{ end }}",
+            "{{ if and .Executed (gt .Code 0) }}#FF4FA3{{ end }}"
+          ],
+          "options": {
+            "always_enabled": true
+          },
+          "template": " {{ if not .Executed }}(=^-ω-^=) zZ{{ else if eq .Code 0 }}ฅ(＾・ω・＾ฅ){{ else }}(ΦДΦ){{ end }} ❯ "
+        }
+      ]
+    }
+  ]
+}
